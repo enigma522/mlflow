@@ -76,10 +76,10 @@ spec:
               {{- if .Values.tls.enabled }}
               scheme: HTTPS
               {{- end }}
-            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds | default 15 }}
-            periodSeconds: {{ .Values.livenessProbe.periodSeconds | default 20 }}
-            timeoutSeconds: {{ .Values.livenessProbe.timeoutSeconds | default 5 }}
-            failureThreshold: {{ .Values.livenessProbe.failureThreshold | default 3 }}
+            initialDelaySeconds: {{ dig "initialDelaySeconds" 15 (.Values.livenessProbe | default dict) }}
+            periodSeconds: {{ dig "periodSeconds" 20 (.Values.livenessProbe | default dict) }}
+            timeoutSeconds: {{ dig "timeoutSeconds" 5 (.Values.livenessProbe | default dict) }}
+            failureThreshold: {{ dig "failureThreshold" 3 (.Values.livenessProbe | default dict) }}
             successThreshold: 1
           readinessProbe:
             httpGet:
@@ -88,11 +88,11 @@ spec:
               {{- if .Values.tls.enabled }}
               scheme: HTTPS
               {{- end }}
-            initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds | default 5 }}
-            periodSeconds: {{ .Values.readinessProbe.periodSeconds | default 10 }}
-            timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds | default 5 }}
-            failureThreshold: {{ .Values.readinessProbe.failureThreshold | default 3 }}
-            successThreshold: {{ .Values.readinessProbe.successThreshold | default 1 }}
+            initialDelaySeconds: {{ dig "initialDelaySeconds" 5 (.Values.readinessProbe | default dict) }}
+            periodSeconds: {{ dig "periodSeconds" 10 (.Values.readinessProbe | default dict) }}
+            timeoutSeconds: {{ dig "timeoutSeconds" 5 (.Values.readinessProbe | default dict) }}
+            failureThreshold: {{ dig "failureThreshold" 3 (.Values.readinessProbe | default dict) }}
+            successThreshold: {{ dig "successThreshold" 1 (.Values.readinessProbe | default dict) }}
           {{- if or .Values.mlflow.backendStoreUri .Values.mlflow.backendStoreUriFrom .Values.mlflow.registryStoreUri .Values.mlflow.registryStoreUriFrom .Values.mlflow.defaultArtifactRoot .Values.mlflow.artifactsDestination .Values.env }}
           env:
             {{- if or .Values.mlflow.backendStoreUri .Values.mlflow.backendStoreUriFrom }}
